@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Student Data - Engineering College System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Engineering College Student Information System</h1>
+        </header>
+        
+        <nav class="navigation">
+            <button onclick="navigateTo('index.html')" class="nav-btn"><i class="fas fa-home"></i> Home</button>
+            <button onclick="navigateTo('enter-data.html')" class="nav-btn"><i class="fas fa-user-plus"></i> Enter Data</button>
+        </nav>
+        
+        <main class="main-content">
+            <div class="table-container">
+                <h2><i class="fas fa-search"></i> Check Student Data</h2>
+                
+                <div class="student-count" id="studentCount">Total Students: 0</div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="searchInput">Search</label>
+                        <input type="text" id="searchInput" placeholder="Search by Name or Roll Number...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="departmentFilter">Filter by Department</label>
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="CSBS">CSBS</option>
+                            <option value="IT">IT</option>
+                            <option value="AIDS">AIDS</option>
+                            <option value="MECH">MECH</option>
+                            <option value="CIVIL">CIVIL</option>
+                            <option value="EEE">EEE</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Roll Number</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Student data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Popup -->
+    <div id="editPopup" class="popup">
+        <div class="popup-content large-popup">
+            <h3>Edit Student Data</h3>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                
+                <div class="form-group">
+                    <label for="editName">Student Name</label>
+                    <input type="text" id="editName" name="editName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editRoll">Roll Number</label>
+                    <input type="text" id="editRoll" name="editRoll" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="editDepartment">Department</label>
+                        <select id="editDepartment" name="editDepartment" required>
+                            <option value="CSE">Computer Science Engineering (CSE)</option>
+                            <option value="ECE">Electronics & Communication Engineering (ECE)</option>
+                            <option value="CSBS">Computer Science & Business Systems (CSBS)</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="AIDS">Artificial Intelligence & Data Science (AIDS)</option>
+                            <option value="MECH">Mechanical Engineering (MECH)</option>
+                            <option value="CIVIL">Civil Engineering (CIVIL)</option>
+                            <option value="EEE">Electrical & Electronics Engineering (EEE)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="editYear">Year</label>
+                        <select id="editYear" name="editYear" required>
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="editEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editPhone">Phone Number</label>
+                    <input type="tel" id="editPhone" name="editPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editAddress">Address</label>
+                    <textarea id="editAddress" name="editAddress" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="editGender">Gender</label>
+                        <select id="editGender" name="editGender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="editMode">Mode</label>
+                        <select id="editMode" name="editMode" required>
+                            <option value="Regular">Regular</option>
+                            <option value="Lateral Entry">Lateral Entry</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="popup-buttons">
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Save Changes</button>
+                    <button type="button" onclick="closeEditPopup()" class="cancel-btn"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

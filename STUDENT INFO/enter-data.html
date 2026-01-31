@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Student Data - Engineering College System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Engineering College Student Information System</h1>
+        </header>
+        
+        <nav class="navigation">
+            <button onclick="navigateTo('index.html')" class="nav-btn"><i class="fas fa-home"></i> Home</button>
+            <button onclick="navigateTo('check-data.html')" class="nav-btn"><i class="fas fa-search"></i> Check Data</button>
+        </nav>
+        
+        <main class="main-content">
+            <div class="form-container">
+                <h2><i class="fas fa-user-plus"></i> Enter Student Data</h2>
+                
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number</label>
+                        <input type="text" id="rollNumber" name="rollNumber" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="department">Department</label>
+                            <select id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="CSE">Computer Science Engineering (CSE)</option>
+                                <option value="ECE">Electronics & Communication Engineering (ECE)</option>
+                                <option value="CSBS">Computer Science & Business Systems (CSBS)</option>
+                                <option value="IT">Information Technology (IT)</option>
+                                <option value="AIDS">Artificial Intelligence & Data Science (AIDS)</option>
+                                <option value="MECH">Mechanical Engineering (MECH)</option>
+                                <option value="CIVIL">Civil Engineering (CIVIL)</option>
+                                <option value="EEE">Electrical & Electronics Engineering (EEE)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="year">Year</label>
+                            <select id="year" name="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="icon-selection">
+                            <div class="icon-option" data-value="Male">
+                                <i class="fas fa-mars"></i>
+                                <span>Male</span>
+                            </div>
+                            <div class="icon-option" data-value="Female">
+                                <i class="fas fa-venus"></i>
+                                <span>Female</span>
+                            </div>
+                            <div class="icon-option" data-value="Other">
+                                <i class="fas fa-genderless"></i>
+                                <span>Other</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="gender" name="gender" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mode</label>
+                        <div class="icon-selection">
+                            <div class="icon-option" data-value="Regular">
+                                <i class="fas fa-book"></i>
+                                <span>Regular</span>
+                            </div>
+                            <div class="icon-option" data-value="Lateral Entry">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>Lateral Entry</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="mode" name="mode" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn"><i class="fas fa-save"></i> Submit</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Popup -->
+    <div id="successPopup" class="popup">
+        <div class="popup-content">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h3>Success!</h3>
+            <p>Student data has been saved successfully.</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
